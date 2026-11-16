@@ -77,6 +77,9 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);bor
 .dots i.on{background:var(--gold)}
 #sm .sheet ul{list-style:none;font-size:14px;color:var(--mute);margin:6px 0}
 #sm .sheet ul li::before{content:"✓ ";color:#2a9d5c;font-weight:700}
+.hd{display:flex;align-items:center;gap:10px}
+.lang{background:transparent;border:1.5px solid #fff;color:#fff;border-radius:10px;padding:7px 10px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.lang span{opacity:.55}.lang span.on{opacity:1;color:var(--gold)}
 /* demo viewer */
 #viewer{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
 #viewer.open{display:flex}
@@ -93,59 +96,59 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);bor
 
 <header>
   <div class="logo">App<span>Mitra</span></div>
-  <a class="btn sm" href="#" data-wa>WhatsApp us</a>
+  <div class="hd"><button class="lang" id="lang" type="button" aria-label="Language"><span id="l-hi">हिं</span> | <span id="l-en">En</span></button><a class="btn sm" href="#" data-wa data-i="wa_us">WhatsApp us</a></div>
 </header>
 
 <div class="hero">
-  <h1>Your business, ready on one app.</h1>
-  <p>Library, society, institute, clinic and case-monitoring software built in Nagpur. Pehle samples dekho, phir 3 din free demo try karo. Like it? Take the 1-year license.</p>
+  <h1 data-i="h1">Your business, ready on one app.</h1>
+  <p data-i="hero_p">x</p>
   <div class="tiles">
-    <a class="tile" href="#apps"><span style="font-size:24px">📱</span><b>Applications</b><small>Explore ›</small></a>
-    <a class="tile" href="#projects"><span style="font-size:24px">💼</span><b>Project Software</b><small>Explore ›</small></a>
+    <a class="tile" href="#apps"><span style="font-size:24px">📱</span><b data-i="apps">Applications</b><small data-i="explore">Explore ›</small></a>
+    <a class="tile" href="#projects"><span style="font-size:24px">💼</span><b data-i="proj">Project Software</b><small data-i="explore">Explore ›</small></a>
   </div>
 </div>
 
 <section id="apps">
-  <div class="row"><div><h2>Applications</h2><p class="sub">Ready-to-use apps. Pehle samples dekho, phir 3 din free demo try karo.</p></div>
+  <div class="row"><div><h2 data-i="apps">Applications</h2><p class="sub" data-i="apps_sub">x</p></div>
   <div class="nav"><button data-scroll="apps-list" data-dir="-1" aria-label="Previous">‹</button> <button data-scroll="apps-list" data-dir="1" aria-label="Next">›</button></div></div>
   <div class="list" id="apps-list"></div>
 </section>
 
 <section id="projects">
-  <div class="row"><div><h2>Project Software</h2><p class="sub">Built around your project. Try the demo free for 3 days.</p></div>
+  <div class="row"><div><h2 data-i="proj">Project Software</h2><p class="sub" data-i="proj_sub">x</p></div>
   <div class="nav"><button data-scroll="proj-list" data-dir="-1" aria-label="Previous">‹</button> <button data-scroll="proj-list" data-dir="1" aria-label="Next">›</button></div></div>
   <div class="list" id="proj-list"></div>
 </section>
 
 <section id="how">
-  <h2>How it works</h2>
-  <p class="sub">Three simple steps. No payment to start.</p>
+  <h2 data-i="how_h">How it works</h2>
+  <p class="sub" data-i="how_sub">x</p>
   <div class="steps">
-    <div class="step"><i>1</i><div><h3>Pick an app</h3><p>Open any app, see benefits.</p></div></div>
-    <div class="step"><i>2</i><div><h3>Try 3 days free</h3><p>Use the demo with sample data and check every feature.</p></div></div>
-    <div class="step"><i>3</i><div><h3>Buy 1-year license</h3><p>Pay once, get your own app set up with your name and data.</p></div></div>
+    <div class="step"><i>1</i><div><h3 data-i="s1h">x</h3><p data-i="s1p">x</p></div></div>
+    <div class="step"><i>2</i><div><h3 data-i="s2h">x</h3><p data-i="s2p">x</p></div></div>
+    <div class="step"><i>3</i><div><h3 data-i="s3h">x</h3><p data-i="s3p">x</p></div></div>
   </div>
 </section>
 
 <section>
   <div class="lic">
-    <h2>What you get with the license</h2>
+    <h2 data-i="lic_h">x</h2>
     <ul>
-      <li>Your own app with your name, logo and colours</li>
-      <li>Works on mobile like an installed app</li>
-      <li>Setup help and training on WhatsApp</li>
-      <li>1 year of support and fixes</li>
+      <li data-i="li1">x</li>
+      <li data-i="li2">x</li>
+      <li data-i="li3">x</li>
+      <li data-i="li4">x</li>
     </ul>
-    <a class="btn" href="#" data-wa>Chat on WhatsApp</a>
+    <a class="btn" href="#" data-wa data-i="chat_wa">Chat on WhatsApp</a>
   </div>
 </section>
 
 <section id="about">
-  <h2>About App Mitra</h2>
-  <p class="sub">App Mitra, Nagpur ka software brand, chhote business ke liye ready-made apps banata hai: library and study circle management software, credit society software, computer institute software, clinic token and queue software, case monitoring system aur custom wedding invitation websites. Har app ka 3 din ka free demo milta hai, aur pasand aane par 1 saal ka license.</p>
+  <h2 data-i="about_h">About App Mitra</h2>
+  <p class="sub" data-i="about_p">x</p>
 </section>
 
-<footer>© App Mitra · Nagpur, Maharashtra</footer>
+<footer data-i="foot">© App Mitra · Nagpur, Maharashtra</footer>
 
 <!-- Sample sheet -->
 <div class="modal" id="sm" role="dialog" aria-modal="true" aria-labelledby="smt">
@@ -154,37 +157,37 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);bor
     <p class="sub" id="sm-d"></p>
     <div class="pics" id="sm-pics"></div>
     <div class="dots" id="sm-dots"></div>
-    <p class="hint" id="sm-hint">Swipe karke sample screens dekho</p>
+    <p class="hint" id="sm-hint" data-i="swipe">x</p>
     <ul id="sm-b"></ul>
     <p class="note" id="sm-n"></p>
-    <div class="acts"><button class="btn ghost" id="sm-close" type="button">Close</button><button class="btn" id="sm-demo" type="button">Try 3 days free</button></div>
-    <div class="acts" style="margin-top:10px"><button class="btn ghost" id="sm-enq" type="button">Enquire / Buy license</button></div>
+    <div class="acts"><button class="btn ghost" id="sm-close" type="button" data-i="close">Close</button><button class="btn" id="sm-demo" type="button" data-i="try">Try 3 days free</button></div>
+    <div class="acts" style="margin-top:10px"><button class="btn ghost" id="sm-enq" type="button" data-i="enq_buy">x</button></div>
   </div>
 </div>
 
 <!-- Enquiry form -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="sheet">
-    <h2 id="mt">Tell us what you need</h2>
-    <p class="sub">Takes 1 minute. We reply on WhatsApp.</p>
-    <label for="f-name">Your name *</label><input id="f-name" autocomplete="name">
-    <label for="f-mob">Mobile number *</label><input id="f-mob" type="tel" inputmode="numeric" autocomplete="tel">
-    <label for="f-app">Which app? *</label><input id="f-app">
-    <label for="f-biz">Business name</label><input id="f-biz">
-    <label for="f-city">City</label><input id="f-city">
-    <label for="f-bud">Budget</label>
-    <select id="f-bud"><option value="">Select budget</option><option>Under ₹5,000</option><option>₹5,000–₹15,000</option><option>₹15,000–₹30,000</option><option>₹30,000 and above</option><option>Not sure yet</option></select>
-    <label for="f-need">What do you need?</label><textarea id="f-need" rows="3"></textarea>
-    <div class="acts"><button class="btn ghost" id="cancel" type="button">Cancel</button><button class="btn wa" id="send" type="button">Send on WhatsApp</button></div>
+    <h2 id="mt" data-i="f_h">x</h2>
+    <p class="sub" data-i="f_sub">x</p>
+    <label for="f-name" data-i="f_name">x</label><input id="f-name" autocomplete="name">
+    <label for="f-mob" data-i="f_mob">x</label><input id="f-mob" type="tel" inputmode="numeric" autocomplete="tel">
+    <label for="f-app" data-i="f_app">x</label><input id="f-app">
+    <label for="f-biz" data-i="f_biz">x</label><input id="f-biz">
+    <label for="f-city" data-i="f_city">x</label><input id="f-city">
+    <label for="f-bud" data-i="f_bud">x</label>
+    <select id="f-bud"><option value="" data-i="b0">x</option><option value="Under ₹5,000" data-i="b1">x</option><option value="₹5,000–₹15,000" data-i="b2">x</option><option value="₹15,000–₹30,000" data-i="b3">x</option><option value="₹30,000 and above" data-i="b4">x</option><option value="Not sure yet" data-i="b5">x</option></select>
+    <label for="f-need" data-i="f_need">x</label><textarea id="f-need" rows="3"></textarea>
+    <div class="acts"><button class="btn ghost" id="cancel" type="button" data-i="cancel">Cancel</button><button class="btn wa" id="send" type="button" data-i="send">Send on WhatsApp</button></div>
   </div>
 </div>
 
 <!-- In-site demo viewer -->
 <div id="viewer">
   <div id="vbar">
-    <button class="btn sm ghost" id="v-back" type="button">← Back</button>
+    <button class="btn sm ghost" id="v-back" type="button" data-i="back">← Back</button>
     <b id="v-title"></b>
-    <button class="btn sm" id="v-enq" type="button">Buy / Enquire</button>
+    <button class="btn sm" id="v-enq" type="button" data-i="venq">Buy / Enquire</button>
     <small id="v-note"></small>
   </div>
   <iframe id="frame" title="Demo"></iframe>
@@ -198,18 +201,66 @@ var NTFY_TOPIC = "appmitra-x7k29qpz";
 var DEMO_DAYS = 3;
 
 /* ====== APPS ====== */
-/* u = demo folder (khali ho to sirf enquiry) */
+/* u = demo folder (khali ho to sirf enquiry). Har text [English, Hindi] */
+var LOGIN=["Login: admin / demo123","लॉगिन: admin / demo123"];
+var PREV=["Sample data preview","सैंपल डेटा प्रीव्यू"];
 var APPS = [
-  {k:"library",i:"📚",t:"Library & Study Circle",u:"library-demo/",d:"Seat map, attendance, fee receipts aur WhatsApp reminders.",b:["Seat booking","Fee receipts","Reminders"],n:"Login: admin / demo123"},
-  {k:"society",i:"🏦",t:"Society / Credit Society",u:"society-demo/",d:"Shares, loans, interest tracking aur Hindi reminders.",b:["Loan ledger","Interest auto-calc","Hindi reminders"],n:"Login: admin / demo123"},
-  {k:"institute",i:"🎓",t:"Computer Institute",u:"institute-demo/",d:"Students, fees aur certificate generator ek jagah.",b:["Certificates","Fee tracking","Reports"],n:"Sample data preview"},
-  {k:"custom",i:"💍",t:"Invitation Website",u:"invitations/",d:"Wedding aur event ke liye custom animated invitation.",b:["Animations","Visitor counter","Share link"],n:"Sample invitations"}
+  {k:"library",i:"📚",t:["Library & Study Circle","लाइब्रेरी और स्टडी सर्कल"],u:"library-demo/",d:["Seat map, attendance, fee receipts and WhatsApp reminders.","सीट मैप, अटेंडेंस, फीस रसीद और WhatsApp रिमाइंडर।"],b:[["Seat booking","सीट बुकिंग"],["Fee receipts","फीस रसीद"],["Reminders","रिमाइंडर"]],n:LOGIN},
+  {k:"society",i:"🏦",t:["Society / Credit Society","सोसायटी / क्रेडिट सोसायटी"],u:"society-demo/",d:["Shares, loans, interest tracking and Hindi reminders.","शेयर, लोन, ब्याज ट्रैकिंग और हिंदी रिमाइंडर।"],b:[["Loan ledger","लोन खाता"],["Auto interest calculation","ब्याज का ऑटो हिसाब"],["Hindi reminders","हिंदी रिमाइंडर"]],n:LOGIN},
+  {k:"institute",i:"🎓",t:["Computer Institute","कंप्यूटर इंस्टीट्यूट"],u:"institute-demo/",d:["Students, fees and certificate generator in one place.","स्टूडेंट, फीस और सर्टिफिकेट जनरेटर एक ही जगह।"],b:[["Certificates","सर्टिफिकेट"],["Fee tracking","फीस ट्रैकिंग"],["Reports","रिपोर्ट"]],n:PREV},
+  {k:"custom",i:"💍",t:["Invitation Website","निमंत्रण वेबसाइट"],u:"invitations/",d:["Custom animated invitation for weddings and events.","शादी और कार्यक्रम के लिए कस्टम एनिमेटेड निमंत्रण।"],b:[["Animations","एनिमेशन"],["Visitor counter","विज़िटर काउंटर"],["Shareable link","शेयर करने लायक लिंक"]],n:["Sample invitations","सैंपल निमंत्रण"]}
 ];
 var PROJECTS = [
-  {k:"clinic",i:"🩺",t:"Clinic Queue & Token",u:"clinic-demo/",d:"QR entry, token system, Hindi/English, admin panel.",b:["QR entry","Slots","Admin panel"],n:"Fully interactive demo"},
-  {k:"cases",i:"⚖️",t:"Case Monitoring System",u:"case-demo/",d:"Case aur vigilance monitoring, reports aur dashboard.",b:["Case tracker","Reports","Dashboard"],n:"Sample data preview"},
-  {i:"🛠️",t:"Custom App",u:"",d:"Aapke business ke hisaab se bana hua software.",b:["Your workflow","Your branding","Support"]}
+  {k:"clinic",i:"🩺",t:["Clinic Queue & Token","क्लिनिक क्यू और टोकन"],u:"clinic-demo/",d:["QR entry, token system, Hindi/English, admin panel.","QR एंट्री, टोकन सिस्टम, हिंदी/अंग्रेज़ी, एडमिन पैनल।"],b:[["QR entry","QR एंट्री"],["Slots","स्लॉट"],["Admin panel","एडमिन पैनल"]],n:["Fully interactive demo","पूरी तरह चलने वाला डेमो"]},
+  {k:"cases",i:"⚖️",t:["Case Monitoring System","केस मॉनिटरिंग सिस्टम"],u:"case-demo/",d:["Case and vigilance monitoring, reports and dashboard.","केस और विजिलेंस मॉनिटरिंग, रिपोर्ट और डैशबोर्ड।"],b:[["Case tracker","केस ट्रैकर"],["Reports","रिपोर्ट"],["Dashboard","डैशबोर्ड"]]},
+  {i:"🛠️",t:["Custom App","कस्टम ऐप"],u:"",d:["Software built around your business.","आपके बिज़नेस के हिसाब से बना सॉफ़्टवेयर।"],b:[["Your workflow","आपका वर्कफ़्लो"],["Your branding","आपकी ब्रांडिंग"],["Support","सपोर्ट"]]}
 ];
+
+/* ====== LANGUAGE (EN / हिं) ====== */
+var LANG="en";
+try{var sv=localStorage.getItem("am_lang");LANG=sv||(/^(hi|mr)/i.test(navigator.language||"")?"hi":"en");}catch(e){}
+var I18N={
+ wa_us:["WhatsApp us","WhatsApp करें"],
+ h1:["Your business, ready on one app.","आपका बिज़नेस, एक ही ऐप में तैयार।"],
+ hero_p:["Library, society, institute, clinic and case-monitoring software built in Nagpur. See samples first, then try a 3-day free demo. Like it? Take the 1-year license.","नागपुर में बना लाइब्रेरी, सोसायटी, इंस्टीट्यूट, क्लिनिक और केस मॉनिटरिंग सॉफ़्टवेयर। पहले सैंपल देखें, फिर 3 दिन का फ्री डेमो आज़माएँ। पसंद आए तो 1 साल का लाइसेंस लें।"],
+ apps:["Applications","ऐप्स"],proj:["Project Software","प्रोजेक्ट सॉफ़्टवेयर"],explore:["Explore ›","देखें ›"],
+ apps_sub:["Ready-to-use apps. See samples first, then try a 3-day free demo.","तैयार ऐप्स। पहले सैंपल देखें, फिर 3 दिन का फ्री डेमो आज़माएँ।"],
+ proj_sub:["Built around your project. See samples, then try the demo free for 3 days.","आपके प्रोजेक्ट के हिसाब से बने। सैंपल देखें, फिर 3 दिन फ्री डेमो आज़माएँ।"],
+ how_h:["How it works","यह कैसे काम करता है"],how_sub:["Three simple steps. No payment to start.","तीन आसान स्टेप। शुरू करने के लिए कोई पेमेंट नहीं।"],
+ s1h:["Pick an app","ऐप चुनें"],s1p:["Open any app, see samples and benefits.","कोई भी ऐप खोलें, सैंपल और फ़ायदे देखें।"],
+ s2h:["Try 3 days free","3 दिन फ्री आज़माएँ"],s2p:["Use the demo with sample data and check every feature.","सैंपल डेटा के साथ डेमो चलाएँ और हर फ़ीचर जाँचें।"],
+ s3h:["Buy 1-year license","1 साल का लाइसेंस लें"],s3p:["Pay once, get your own app set up with your name and data.","एक बार पेमेंट करें, आपका अपना ऐप आपके नाम और डेटा के साथ तैयार।"],
+ lic_h:["What you get with the license","लाइसेंस में क्या मिलता है"],
+ li1:["Your own app with your name, logo and colours","आपके नाम, लोगो और रंगों के साथ आपका अपना ऐप"],
+ li2:["Works on mobile like an installed app","मोबाइल पर इंस्टॉल किए ऐप की तरह चलता है"],
+ li3:["Setup help and training on WhatsApp","सेटअप में मदद और WhatsApp पर ट्रेनिंग"],
+ li4:["1 year of support and fixes","1 साल का सपोर्ट और सुधार"],
+ chat_wa:["Chat on WhatsApp","WhatsApp पर बात करें"],
+ about_h:["About App Mitra","App Mitra के बारे में"],
+ about_p:["App Mitra is a Nagpur software brand that builds ready-made apps for small businesses: library and study circle management software, credit society software, computer institute software, clinic token and queue software, case monitoring system and custom wedding invitation websites. Every app comes with a 3-day free demo and a 1-year license if you like it.","App Mitra नागपुर का सॉफ़्टवेयर ब्रांड है, जो छोटे बिज़नेस के लिए तैयार ऐप बनाता है: लाइब्रेरी और स्टडी सर्कल मैनेजमेंट सॉफ़्टवेयर, क्रेडिट सोसायटी सॉफ़्टवेयर, कंप्यूटर इंस्टीट्यूट सॉफ़्टवेयर, क्लिनिक टोकन और क्यू सॉफ़्टवेयर, केस मॉनिटरिंग सिस्टम और कस्टम शादी के निमंत्रण की वेबसाइट। हर ऐप का 3 दिन का फ्री डेमो मिलता है, और पसंद आने पर 1 साल का लाइसेंस।"],
+ foot:["© App Mitra · Nagpur, Maharashtra","© App Mitra · नागपुर, महाराष्ट्र"],
+ swipe:["Swipe to see sample screens","सैंपल स्क्रीन देखने के लिए स्वाइप करें"],
+ close:["Close","बंद करें"],try:["Try 3 days free","3 दिन फ्री डेमो"],enq_buy:["Enquire / Buy license","पूछताछ / लाइसेंस खरीदें"],
+ f_h:["Tell us what you need","बताइए आपको क्या चाहिए"],f_sub:["Takes 1 minute. We reply on WhatsApp.","सिर्फ़ 1 मिनट लगेगा। हम WhatsApp पर जवाब देंगे।"],
+ f_name:["Your name *","आपका नाम *"],f_mob:["Mobile number *","मोबाइल नंबर *"],f_app:["Which app? *","कौन सा ऐप? *"],
+ f_biz:["Business name","बिज़नेस का नाम"],f_city:["City","शहर"],f_bud:["Budget","बजट"],f_need:["What do you need?","आपको क्या चाहिए?"],
+ b0:["Select budget","बजट चुनें"],b1:["Under ₹5,000","₹5,000 से कम"],b2:["₹5,000–₹15,000","₹5,000–₹15,000"],b3:["₹15,000–₹30,000","₹15,000–₹30,000"],b4:["₹30,000 and above","₹30,000 या ज़्यादा"],b5:["Not sure yet","अभी तय नहीं"],
+ cancel:["Cancel","रद्द करें"],send:["Send on WhatsApp","WhatsApp पर भेजें"],
+ back:["← Back","← वापस"],venq:["Buy / Enquire","खरीदें / पूछें"],
+ see:["See samples","सैंपल देखें"],enq_now:["Enquire now","अभी पूछें"],
+ alert_form:["Please fill your name, mobile number and app name.","कृपया अपना नाम, मोबाइल नंबर और ऐप का नाम भरें।"],
+ toast_sent:["Enquiry saved. WhatsApp is opening. Come back anytime to keep exploring.","पूछताछ सेव हो गई। WhatsApp खुल रहा है, वापस आकर डेमो देखते रहिए।"]
+};
+function L(key){var v=I18N[key];return v?v[LANG==="hi"?1:0]:key;}
+function P(x){return x[LANG==="hi"?1:0];}   /* [en,hi] pair */
+function applyLang(){
+  document.documentElement.lang=LANG==="hi"?"hi":"en-IN";
+  [].forEach.call(document.querySelectorAll("[data-i]"),function(el){el.textContent=L(el.getAttribute("data-i"));});
+  $("l-hi").className=LANG==="hi"?"on":"";$("l-en").className=LANG==="en"?"on":"";
+  render(APPS,"apps-list",0);render(PROJECTS,"proj-list",APPS.length);
+  if($("sm").classList.contains("open")&&cur)fillSamples(ALL.indexOf(cur));
+  if($("viewer").classList.contains("open")&&cur)$("v-note").textContent=cur.n?P(cur.n):"";
+}
 
 /* ====== ntfy ALERT ====== */
 function alertAdmin(title,message){
@@ -227,16 +278,14 @@ try{
 var ALL = APPS.concat(PROJECTS);
 function render(list,el,off){
   document.getElementById(el).innerHTML=list.map(function(a,k){
-    var idx=off+k;
-    var img=a.k?'<img class="thumb" loading="lazy" data-view="'+idx+'" src="images/'+a.k+'-1.jpg" alt="'+a.t+' sample" onerror="this.style.display=\'none\'">':'';
-    var btn=a.u?'<button class="btn" data-view="'+idx+'">See samples</button>'
-               :'<button class="btn" data-enq="'+a.t+'">Enquire now</button>';
-    return '<div class="card">'+img+'<div class="ic">'+a.i+'</div><h3>'+a.t+'</h3><p>'+a.d+'</p><ul>'+
-      a.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+btn+'</div>';
+    var idx=off+k, t=P(a.t);
+    var img=a.k?'<img class="thumb" loading="lazy" data-view="'+idx+'" src="images/'+a.k+'-1.jpg" alt="'+t+'" onerror="this.style.display=\'none\'">':'';
+    var btn=a.u?'<button class="btn" data-view="'+idx+'">'+L("see")+'</button>'
+               :'<button class="btn" data-enq="'+idx+'">'+L("enq_now")+'</button>';
+    return '<div class="card">'+img+'<div class="ic">'+a.i+'</div><h3>'+t+'</h3><p>'+P(a.d)+'</p><ul>'+
+      a.b.map(function(x){return '<li>'+P(x)+'</li>'}).join('')+'</ul>'+btn+'</div>';
   }).join('');
 }
-render(APPS,"apps-list",0);
-render(PROJECTS,"proj-list",APPS.length);
 
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},3500);}
 function $(id){return document.getElementById(id);}
@@ -244,8 +293,8 @@ function $(id){return document.getElementById(id);}
 /* ====== SAMPLES + DEMO (demo ke andar apna naam/mobile gate hai) ====== */
 var cur=null;
 function openViewer(a){
-  $("v-title").textContent=a.t;
-  $("v-note").textContent=a.n||"";
+  $("v-title").textContent=P(a.t);
+  $("v-note").textContent=a.n?P(a.n):"";
   $("frame").src=a.u;
   $("viewer").classList.add("open");
   document.body.style.overflow="hidden";
@@ -255,18 +304,22 @@ function closeViewer(){
   $("frame").src="about:blank";
   document.body.style.overflow="";
 }
+function fillSamples(idx){
+  var a=ALL[idx];
+  $("smt").textContent=P(a.t);
+  $("sm-d").textContent=P(a.d);
+  $("sm-b").innerHTML=a.b.map(function(x){return "<li>"+P(x)+"</li>"}).join("");
+  $("sm-n").textContent=a.n?P(a.n):"";
+  var pics="";for(var i=1;i<=3;i++){pics+='<img loading="lazy" src="images/'+a.k+'-'+i+'.jpg" alt="'+P(a.t)+' '+i+'" onerror="this.remove()">';}
+  $("sm-pics").innerHTML=pics;
+}
 function showSamples(idx){
   var a=ALL[idx];cur=a;
-  $("smt").textContent=a.t;
-  $("sm-d").textContent=a.d;
-  $("sm-b").innerHTML=a.b.map(function(x){return "<li>"+x+"</li>"}).join("");
-  $("sm-n").textContent=a.n||"";
-  var pics="";for(var i=1;i<=3;i++){pics+='<img loading="lazy" src="images/'+a.k+'-'+i+'.jpg" alt="'+a.t+' screen '+i+'" onerror="this.remove()">';}
-  $("sm-pics").innerHTML=pics;
+  fillSamples(idx);
   $("sm-dots").innerHTML='<i class="on"></i><i></i><i></i>';
   $("sm-pics").scrollLeft=0;
   $("sm").classList.add("open");
-  alertAdmin("🖼️ Samples viewed",a.t);
+  alertAdmin("🖼️ Samples viewed",a.t[0]);
 }
 $("sm-pics").addEventListener("scroll",function(){
   var el=this,w=el.scrollWidth/3,n=Math.min(2,Math.round(el.scrollLeft/(w||1)));
@@ -277,13 +330,13 @@ $("sm").addEventListener("click",function(e){if(e.target===$("sm"))$("sm").class
 $("sm-demo").onclick=function(){
   if(!cur)return;
   $("sm").classList.remove("open");
-  alertAdmin("🔥 Demo opened",cur.t);
+  alertAdmin("🔥 Demo opened",cur.t[0]);
   openViewer(cur);
 };
 $("sm-enq").onclick=function(){
-  if(cur)$("f-app").value=cur.t;
+  if(cur)$("f-app").value=cur.t[0];
   $("sm").classList.remove("open");
-  alertAdmin("💰 Enquiry from samples",cur?cur.t:"");
+  alertAdmin("💰 Enquiry from samples",cur?cur.t[0]:"");
   openModal();
 };
 
@@ -294,7 +347,7 @@ document.addEventListener("click",function(e){
   var d=e.target.closest("[data-view]");
   if(d){showSamples(+d.dataset.view);return;}
   var q=e.target.closest("[data-enq]");
-  if(q){alertAdmin("🔥 Enquiry interest","Click: "+q.dataset.enq);$("f-app").value=q.dataset.enq;openModal();return;}
+  if(q){var ea=ALL[+q.dataset.enq];cur=ea;alertAdmin("🔥 Enquiry interest","Click: "+ea.t[0]);$("f-app").value=ea.t[0];openModal();return;}
   var w=e.target.closest("[data-wa]");
   if(w){e.preventDefault();alertAdmin("💬 WhatsApp click","Visitor ne WhatsApp button dabaya");openModal();}
 });
@@ -302,11 +355,11 @@ document.addEventListener("click",function(e){
 /* ====== VIEWER BUTTONS ====== */
 $("v-back").onclick=closeViewer;
 $("v-enq").onclick=function(){
-  if(cur){$("f-app").value=cur.t;}
-    alertAdmin("💰 Buy/Enquire from demo",(cur?cur.t:""));
+  if(cur){$("f-app").value=cur.t[0];}
+    alertAdmin("💰 Buy/Enquire from demo",(cur?cur.t[0]:""));
   openModal();
 };
-/* phone ka Back button: pehle demo band ho, site se bahar na jaye */
+/* phone Back button closes the demo first, not the site */
 window.addEventListener("popstate",function(){if($("viewer").classList.contains("open"))closeViewer();});
 var _open=openViewer;
 openViewer=function(a){history.pushState({v:1},"");_open(a);};
@@ -322,15 +375,21 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal(
 $("send").onclick=function(){
   var v=function(id){return $(id).value.trim();};
   var name=v("f-name"),mob=v("f-mob"),app=v("f-app");
-  if(!name||!mob||!app){alert("Name, mobile number aur app ka naam bharo.");return;}
+  if(!name||!mob||!app){alert(L("alert_form"));return;}
   var msg="Hello App Mitra,\nName: "+name+"\nMobile: "+mob+"\nApp: "+app+
     (v("f-biz")?"\nBusiness: "+v("f-biz"):"")+(v("f-city")?"\nCity: "+v("f-city"):"")+
     (v("f-bud")?"\nBudget: "+v("f-bud"):"")+(v("f-need")?"\nNeed: "+v("f-need"):"");
   alertAdmin("📩 New enquiry",name+" | "+mob+" | "+app+(v("f-bud")?" | "+v("f-bud"):""));
   closeModal();
-  toast("Enquiry save ho gayi. WhatsApp khul raha hai, wapas aakar demo dekhte rahiye.");
+  toast(L("toast_sent"));
   window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 };
+$("lang").onclick=function(){
+  LANG=LANG==="hi"?"en":"hi";
+  try{localStorage.setItem("am_lang",LANG);}catch(e){}
+  applyLang();
+};
+applyLang();
 </script>
 </body>
 </html>
