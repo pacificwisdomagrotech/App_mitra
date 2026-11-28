@@ -84,6 +84,18 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);bor
 .hd{display:flex;align-items:center;gap:10px}
 .lang{background:transparent;border:1.5px solid #fff;color:#fff;border-radius:10px;padding:7px 10px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .lang span{opacity:.55}.lang span.on{opacity:1;color:var(--gold)}
+.lead{max-width:62ch}
+.lead p{color:var(--mute);margin:8px 0}
+.chips{list-style:none;display:grid;gap:8px;margin-top:12px}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px}
+.chips li::before{content:"✓ ";color:#2a9d5c;font-weight:700}
+.grid6{display:grid;gap:12px;margin-top:14px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.why .ic{font-size:26px}.why h3{font-size:16px;margin:4px 0}.why p{color:var(--mute);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mute);font-size:14px;margin-top:8px}
+@media(min-width:700px){.grid6{grid-template-columns:repeat(3,1fr)}.chips{grid-template-columns:repeat(2,1fr)}}
 /* demo viewer */
 #viewer{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
 #viewer.open{display:flex}
@@ -113,6 +125,28 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);bor
   </div>
 </div>
 
+<section id="what">
+  <h2 data-i="what_h">x</h2>
+  <div class="lead"><p data-i="what_p1">x</p><p data-i="what_p2">x</p></div>
+
+  <h2 style="margin-top:26px" data-i="who_h">x</h2>
+  <p class="sub" data-i="who_sub">x</p>
+  <ul class="chips">
+    <li data-i="w1">x</li><li data-i="w2">x</li><li data-i="w3">x</li>
+    <li data-i="w4">x</li><li data-i="w5">x</li><li data-i="w6">x</li>
+  </ul>
+
+  <h2 style="margin-top:26px" data-i="why_h">x</h2>
+  <div class="grid6">
+    <div class="why"><div class="ic">🎯</div><h3 data-i="y1h">x</h3><p data-i="y1p">x</p></div>
+    <div class="why"><div class="ic">🙂</div><h3 data-i="y2h">x</h3><p data-i="y2p">x</p></div>
+    <div class="why"><div class="ic">📱</div><h3 data-i="y3h">x</h3><p data-i="y3p">x</p></div>
+    <div class="why"><div class="ic">🏷️</div><h3 data-i="y4h">x</h3><p data-i="y4p">x</p></div>
+    <div class="why"><div class="ic">💬</div><h3 data-i="y5h">x</h3><p data-i="y5p">x</p></div>
+    <div class="why"><div class="ic">📍</div><h3 data-i="y6h">x</h3><p data-i="y6p">x</p></div>
+  </div>
+</section>
+
 <section id="apps">
   <div class="row"><div><h2 data-i="apps">Applications</h2><p class="sub" data-i="apps_sub">x</p></div>
   <div class="nav"><button data-scroll="apps-list" data-dir="-1" aria-label="Previous">‹</button> <button data-scroll="apps-list" data-dir="1" aria-label="Next">›</button></div></div>
@@ -133,6 +167,14 @@ input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);bor
     <div class="step"><i>2</i><div><h3 data-i="s2h">x</h3><p data-i="s2p">x</p></div></div>
     <div class="step"><i>3</i><div><h3 data-i="s3h">x</h3><p data-i="s3p">x</p></div></div>
   </div>
+</section>
+
+<section id="faq">
+  <h2 data-i="faq_h">x</h2>
+  <details><summary data-i="q1">x</summary><p data-i="a1">x</p></details>
+  <details><summary data-i="q2">x</summary><p data-i="a2">x</p></details>
+  <details><summary data-i="q3">x</summary><p data-i="a3">x</p></details>
+  <details><summary data-i="q4">x</summary><p data-i="a4">x</p></details>
 </section>
 
 <section>
@@ -254,6 +296,29 @@ var I18N={
  back:["← Back","← वापस"],venq:["Buy / Enquire","खरीदें / पूछें"],
  see:["See samples","सैंपल देखें"],enq_now:["Enquire now","अभी पूछें"],
  alert_form:["Please fill your name, mobile number and app name.","कृपया अपना नाम, मोबाइल नंबर और ऐप का नाम भरें।"],
+
+ what_h:["What is App Mitra?","App Mitra क्या है?"],
+ what_p1:["App Mitra is a Nagpur-based software brand that turns the daily paperwork of small businesses into simple mobile apps. Instead of notebooks, Excel sheets and WhatsApp messages scattered everywhere, you get one app where your students, members, patients or cases are managed in one place.","App Mitra नागपुर का सॉफ़्टवेयर ब्रांड है, जो छोटे बिज़नेस के रोज़ के कागज़ी काम को आसान मोबाइल ऐप में बदल देता है। नोटबुक, एक्सेल शीट और इधर-उधर बिखरे WhatsApp मैसेज की जगह आपको एक ऐप मिलता है, जिसमें आपके स्टूडेंट, मेंबर, मरीज़ या केस सब एक जगह सँभलते हैं।"],
+ what_p2:["Every app is already built and tested with sample data, so you can see exactly what you will get before paying anything. Try it free for 3 days. If it fits your work, take a 1-year license and we set it up with your business name, logo and colours.","हर ऐप पहले से बना और सैंपल डेटा के साथ टेस्ट किया हुआ है, इसलिए पैसे देने से पहले आप साफ़ देख सकते हैं कि आपको क्या मिलेगा। 3 दिन फ्री आज़माएँ। काम का लगे तो 1 साल का लाइसेंस लें, और हम उसे आपके बिज़नेस के नाम, लोगो और रंगों के साथ सेट कर देंगे।"],
+ who_h:["Who is it for?","यह किसके लिए है?"],who_sub:["If you run any of these, there is an app ready for you.","अगर आप इनमें से कुछ चलाते हैं, तो आपके लिए ऐप तैयार है।"],
+ w1:["Library and study circle owners: seats, attendance, fees","लाइब्रेरी और स्टडी सर्कल के मालिक: सीट, अटेंडेंस, फीस"],
+ w2:["Credit societies: shares, loans, interest","क्रेडिट सोसायटी: शेयर, लोन, ब्याज"],
+ w3:["Computer and coaching institutes: admissions, fees, certificates","कंप्यूटर और कोचिंग इंस्टीट्यूट: एडमिशन, फीस, सर्टिफिकेट"],
+ w4:["Clinics: token and queue, in Hindi and English","क्लिनिक: टोकन और क्यू, हिंदी और अंग्रेज़ी में"],
+ w5:["Offices and departments: case monitoring and reports","ऑफिस और विभाग: केस मॉनिटरिंग और रिपोर्ट"],
+ w6:["Families and events: animated wedding invitation websites","परिवार और कार्यक्रम: एनिमेटेड शादी निमंत्रण वेबसाइट"],
+ why_h:["Why App Mitra","App Mitra क्यों"],
+ y1h:["Try before you pay","पहले आज़माएँ, फिर पैसे दें"],y1p:["See sample screens, then use a working demo for 3 days. No payment to start.","सैंपल स्क्रीन देखें, फिर 3 दिन चलता हुआ डेमो इस्तेमाल करें। शुरू करने के लिए कोई पेमेंट नहीं।"],
+ y2h:["Simple for everyone","सबके लिए आसान"],y2p:["Clear screens and big buttons, made for shop and office owners, not for tech experts.","साफ़ स्क्रीन और बड़े बटन, दुकान और ऑफिस चलाने वालों के लिए, टेक एक्सपर्ट के लिए नहीं।"],
+ y3h:["Works on your phone","आपके फ़ोन पर चलता है"],y3p:["Opens like an installed app on Android, and also works on a computer.","Android पर इंस्टॉल किए ऐप की तरह खुलता है, और कंप्यूटर पर भी चलता है।"],
+ y4h:["Your name, your look","आपका नाम, आपकी पहचान"],y4p:["Your business name, logo and colours on the app.","ऐप पर आपके बिज़नेस का नाम, लोगो और रंग।"],
+ y5h:["WhatsApp friendly","WhatsApp से जुड़ा"],y5p:["In apps like library and society, reminders and receipts can go through WhatsApp.","लाइब्रेरी और सोसायटी जैसे ऐप में रिमाइंडर और रसीद WhatsApp से भेजी जा सकती हैं।"],
+ y6h:["Local support","अपनों जैसा सपोर्ट"],y6p:["Built in Nagpur. Talk to us in Hindi, Marathi or English on WhatsApp.","नागपुर में बना। हमसे हिंदी, मराठी या अंग्रेज़ी में WhatsApp पर बात करें।"],
+ faq_h:["Common questions","अक्सर पूछे जाने वाले सवाल"],
+ q1:["Is the demo really free?","क्या डेमो सच में फ्री है?"],a1:["Yes. You get 3 days to try each app with sample data. No payment and no card needed.","हाँ। हर ऐप को सैंपल डेटा के साथ 3 दिन आज़माने को मिलता है। कोई पेमेंट या कार्ड नहीं चाहिए।"],
+ q2:["What happens after 3 days?","3 दिन बाद क्या होता है?"],a2:["The demo for that app closes. If you like it, take the 1-year license and we set up your own copy of the app.","उस ऐप का डेमो बंद हो जाता है। पसंद आए तो 1 साल का लाइसेंस लें, और हम आपके लिए ऐप की अपनी कॉपी सेट कर देंगे।"],
+ q3:["Can the app be changed for my business?","क्या ऐप मेरे बिज़नेस के हिसाब से बदला जा सकता है?"],a3:["Yes. We add your name, logo and colours, and we can discuss the changes you need. For bigger needs, use the Custom App option.","हाँ। हम आपका नाम, लोगो और रंग लगाते हैं, और आपकी ज़रूरत के बदलावों पर बात कर सकते हैं। बड़ी ज़रूरत के लिए कस्टम ऐप का विकल्प चुनें।"],
+ q4:["Do I need a computer?","क्या कंप्यूटर ज़रूरी है?"],a4:["No. Everything works in the phone browser, and you can add it to your home screen.","नहीं। सब कुछ फ़ोन के ब्राउज़र में चलता है, और आप उसे होम स्क्रीन पर जोड़ सकते हैं।"],
  toast_sent:["Enquiry saved. WhatsApp is opening. Come back anytime to keep exploring.","पूछताछ सेव हो गई। WhatsApp खुल रहा है, वापस आकर डेमो देखते रहिए।"]
 };
 function L(key){var v=I18N[key];return v?v[LANG==="hi"?1:0]:key;}
