@@ -254,8 +254,8 @@ var WA_NUMBER = "917276124898";
 var NTFY_TOPIC = "appmitra-x7k29qpz";
 var DEMO_DAYS = 3;
 /* Telegram alerts: BotFather se token aur chat id yahan daalo (khali ho to Telegram band) */
-var TG_TOKEN = "";
-var TG_CHAT  = "";
+var TG_TOKEN = "9228993579:AAGUDUUh1hGNXKoaKi9YDJaNZbeVmbXtZMI";
+var TG_CHAT  = "912640119";
 
 /* ====== APPS ====== */
 /* u = demo folder (khali ho to sirf enquiry). Har text [English, Hindi] */
@@ -340,7 +340,7 @@ function applyLang(){
   $("l-hi").className=LANG==="hi"?"on":"";$("l-en").className=LANG==="en"?"on":"";
   render(APPS,"apps-list",0);render(PROJECTS,"proj-list",APPS.length);
   if($("sm").classList.contains("open")&&cur)fillSamples(ALL.indexOf(cur));
-  if($("viewer").classList.contains("open")&&cur)$("v-note").textContent=cur.n?P(cur.n):"";
+  if($("viewer").classList.contains("open")&&cur){$("v-title").textContent=P(cur.t);$("v-note").textContent=cur.n?P(cur.n):"";}
 }
 
 /* ====== ntfy ALERT ====== */
@@ -503,6 +503,8 @@ $("lang").onclick=function(){
   try{localStorage.setItem("am_lang",LANG);}catch(e){}
   applyLang();
 };
+/* demo ke andar (jaise invitations) language badle to yahan bhi badle */
+window.addEventListener("storage",function(e){if(e.key==="am_lang"&&e.newValue&&e.newValue!==LANG){LANG=e.newValue;applyLang();}});
 applyLang();
 </script>
 </body>
