@@ -10,6 +10,10 @@
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/png" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="images/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Mitra">
 <meta name="google-site-verification" content="5o0g5RsjjFlP9hr8RmtG4_U_RtckM1qW89gpU2he084" />
 <link rel="canonical" href="https://pacificwisdomagrotech.github.io/App_mitra/">
 <meta property="og:type" content="website">
@@ -62,7 +66,7 @@ h2{font-size:26px}
 .lic ul{list-style:none;margin:12px 0 18px}
 .lic li{padding:5px 0}.lic li::before{content:"✓ ";color:var(--gold);font-weight:700}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 40px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:120}
 .modal.open{display:flex}
 .sheet{background:var(--card);width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
 .sheet h2{font-size:22px}
@@ -96,6 +100,8 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 summary{cursor:pointer;font-weight:700}
 details p{color:var(--mute);font-size:14px;margin-top:8px}
 @media(min-width:700px){.grid6{grid-template-columns:repeat(3,1fr)}.chips{grid-template-columns:repeat(2,1fr)}}
+[hidden]{display:none!important}
+#install{margin:0 0 18px;color:#fff}
 /* demo viewer */
 #viewer{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
 #viewer.open{display:flex}
@@ -103,7 +109,7 @@ details p{color:var(--mute);font-size:14px;margin-top:8px}
 #vbar b{flex:1;font-size:14px;min-width:120px}
 #vbar small{flex-basis:100%;color:#d5d9e3;font-size:12px}
 #frame{flex:1;width:100%;border:0;background:#fff}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14213d;color:#fff;padding:12px 18px;border-radius:12px;z-index:99;display:none;max-width:90%;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14213d;color:#fff;padding:12px 18px;border-radius:12px;z-index:150;display:none;max-width:90%;text-align:center}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(min-width:700px){.card{flex-basis:300px}.modal{align-items:center}.sheet{border-radius:20px}.steps{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -119,6 +125,7 @@ details p{color:var(--mute);font-size:14px;margin-top:8px}
   <div class="hero-logo"><img src="images/logo.jpg" alt="App Mitra – Create, Discover, Grow. Your App &amp; Software Store" width="720" height="720"></div>
   <h1 data-i="h1">Your business, ready on one app.</h1>
   <p data-i="hero_p">x</p>
+  <button class="btn ghost" id="install" type="button" hidden data-i="install">📲 Install App</button>
   <div class="tiles">
     <a class="tile" href="#apps"><span style="font-size:24px">📱</span><b data-i="apps">Applications</b><small data-i="explore">Explore ›</small></a>
     <a class="tile" href="#projects"><span style="font-size:24px">💼</span><b data-i="proj">Project Software</b><small data-i="explore">Explore ›</small></a>
@@ -246,6 +253,9 @@ details p{color:var(--mute);font-size:14px;margin-top:8px}
 var WA_NUMBER = "917276124898";
 var NTFY_TOPIC = "appmitra-x7k29qpz";
 var DEMO_DAYS = 3;
+/* Telegram alerts: BotFather se token aur chat id yahan daalo (khali ho to Telegram band) */
+var TG_TOKEN = "";
+var TG_CHAT  = "";
 
 /* ====== APPS ====== */
 /* u = demo folder (khali ho to sirf enquiry). Har text [English, Hindi] */
@@ -319,6 +329,7 @@ var I18N={
  q2:["What happens after 3 days?","3 दिन बाद क्या होता है?"],a2:["The demo for that app closes. If you like it, take the 1-year license and we set up your own copy of the app.","उस ऐप का डेमो बंद हो जाता है। पसंद आए तो 1 साल का लाइसेंस लें, और हम आपके लिए ऐप की अपनी कॉपी सेट कर देंगे।"],
  q3:["Can the app be changed for my business?","क्या ऐप मेरे बिज़नेस के हिसाब से बदला जा सकता है?"],a3:["Yes. We add your name, logo and colours, and we can discuss the changes you need. For bigger needs, use the Custom App option.","हाँ। हम आपका नाम, लोगो और रंग लगाते हैं, और आपकी ज़रूरत के बदलावों पर बात कर सकते हैं। बड़ी ज़रूरत के लिए कस्टम ऐप का विकल्प चुनें।"],
  q4:["Do I need a computer?","क्या कंप्यूटर ज़रूरी है?"],a4:["No. Everything works in the phone browser, and you can add it to your home screen.","नहीं। सब कुछ फ़ोन के ब्राउज़र में चलता है, और आप उसे होम स्क्रीन पर जोड़ सकते हैं।"],
+ install:["📲 Install App","📲 ऐप इंस्टॉल करें"],
  toast_sent:["Enquiry saved. WhatsApp is opening. Come back anytime to keep exploring.","पूछताछ सेव हो गई। WhatsApp खुल रहा है, वापस आकर डेमो देखते रहिए।"]
 };
 function L(key){var v=I18N[key];return v?v[LANG==="hi"?1:0]:key;}
@@ -333,14 +344,34 @@ function applyLang(){
 }
 
 /* ====== ntfy ALERT ====== */
-function alertAdmin(title,message){
-  try{fetch("https://ntfy.sh",{method:"POST",keepalive:true,
-    body:JSON.stringify({topic:NTFY_TOPIC,title:title,message:message,priority:4})}).catch(function(){});}catch(e){}
+var SITE="https://pacificwisdomagrotech.github.io/App_mitra/";
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function tgSend(title,message,opt){
+  if(!TG_TOKEN||!TG_CHAT)return;
+  try{
+    var p=new URLSearchParams();
+    p.set("chat_id",TG_CHAT);
+    p.set("parse_mode","HTML");
+    p.set("text","<b>"+esc(title)+"</b>\n"+esc(message));
+    if(opt.priority&&opt.priority<4)p.set("disable_notification","true");   /* kam zaroori alert chup-chap */
+    if(opt.click&&opt.click!==SITE)p.set("reply_markup",JSON.stringify({inline_keyboard:[[{text:"Open WhatsApp",url:opt.click}]]}));
+    fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{method:"POST",keepalive:true,body:p}).catch(function(){});
+  }catch(e){}
+}
+function alertAdmin(title,message,opt){
+  opt=opt||{};
+  tgSend(title,message,opt);
+  if(!NTFY_TOPIC)return;
+  var body={topic:NTFY_TOPIC,title:title,message:message,priority:opt.priority||4,
+    icon:SITE+"images/icon-192.png",click:opt.click||SITE};
+  if(opt.tags)body.tags=opt.tags;
+  if(opt.actions)body.actions=opt.actions;
+  try{fetch("https://ntfy.sh",{method:"POST",keepalive:true,body:JSON.stringify(body)}).catch(function(){});}catch(e){}
 }
 try{
   if(!sessionStorage.getItem("seen")){
     sessionStorage.setItem("seen","1");
-    alertAdmin("👀 Website opened","Kisi ne App Mitra khola. Device: "+(/Android|iPhone/i.test(navigator.userAgent)?"Mobile":"Desktop"));
+    alertAdmin("👀 Website opened","Kisi ne App Mitra khola. Device: "+(/Android|iPhone/i.test(navigator.userAgent)?"Mobile":"Desktop"),{priority:2});
   }
 }catch(e){}
 
@@ -389,7 +420,7 @@ function showSamples(idx){
   $("sm-dots").innerHTML='<i class="on"></i><i></i><i></i>';
   $("sm-pics").scrollLeft=0;
   $("sm").classList.add("open");
-  alertAdmin("🖼️ Samples viewed",a.t[0]);
+  alertAdmin("🖼️ Samples viewed",a.t[0],{priority:2});
 }
 $("sm-pics").addEventListener("scroll",function(){
   var el=this,w=el.scrollWidth/3,n=Math.min(2,Math.round(el.scrollLeft/(w||1)));
@@ -449,11 +480,24 @@ $("send").onclick=function(){
   var msg="Hello App Mitra,\nName: "+name+"\nMobile: "+mob+"\nApp: "+app+
     (v("f-biz")?"\nBusiness: "+v("f-biz"):"")+(v("f-city")?"\nCity: "+v("f-city"):"")+
     (v("f-bud")?"\nBudget: "+v("f-bud"):"")+(v("f-need")?"\nNeed: "+v("f-need"):"");
-  alertAdmin("📩 New enquiry",name+" | "+mob+" | "+app+(v("f-bud")?" | "+v("f-bud"):""));
+  var dg=mob.replace(/\D/g,"");if(dg.length===10)dg="91"+dg;
+  alertAdmin("📩 New enquiry",name+" | "+mob+" | "+app+(v("f-bud")?" | "+v("f-bud"):""),
+    {priority:5,tags:["incoming_envelope"],click:"https://wa.me/"+dg,actions:[{action:"view",label:"Open WhatsApp",url:"https://wa.me/"+dg}]});
   closeModal();
   toast(L("toast_sent"));
   window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 };
+/* ====== INSTALL AS APP ====== */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+var deferred=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;$("install").hidden=false;});
+$("install").onclick=function(){
+  if(!deferred)return;
+  deferred.prompt();
+  deferred.userChoice.then(function(c){deferred=null;$("install").hidden=true;if(c.outcome==="accepted")alertAdmin("📲 App installed","Kisi ne App Mitra install kiya");});
+};
+window.addEventListener("appinstalled",function(){$("install").hidden=true;});
+
 $("lang").onclick=function(){
   LANG=LANG==="hi"?"en":"hi";
   try{localStorage.setItem("am_lang",LANG);}catch(e){}
